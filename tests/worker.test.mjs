@@ -8,7 +8,9 @@ const origin = "https://example.github.io";
 test("health endpoint reports providers are not configured", async () => {
   const res = await worker.fetch(new Request("https://worker.example/health"), env);
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).providers, "not_configured");
+  const data = await res.json();
+  assert.deepEqual(data.providers, { chatgpt: false, gemini: false, claude: false });
+  assert.equal(data.connectedCount, 0);
 });
 
 test("rejects an unapproved browser origin", async () => {
