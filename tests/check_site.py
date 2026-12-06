@@ -32,7 +32,7 @@ class Check(HTMLParser):
 
 parser = Check()
 parser.feed(html)
-required = {"question", "make", "copyPrompt", "chatgptPrompt", "geminiPrompt", "claudePrompt", "chatgpt", "gemini", "claude", "summary", "combine", "copySummary", "reset", "finalAnswer"}
+required = {"question", "make", "copyPrompt", "chatgptPrompt", "geminiPrompt", "criticPrompt", "chatgpt", "gemini", "critic", "makeCritic", "summary", "combine", "copySummary", "reset", "finalAnswer"}
 missing = required - parser.ids
 if missing:
     raise SystemExit("Missing required UI elements: " + ", ".join(sorted(missing)))
@@ -44,4 +44,8 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=Fal
     js_path = f.name
 
 subprocess.run(["node", "--check", js_path], check=True)
-print("PASS: required interface elements exist; inline JavaScript syntax is valid.")
+if "https://claude.ai/" in html:
+    raise SystemExit("Claude's 18+ consumer website must not be linked from this workspace.")
+if "COUNCIL_API" in html or "fetch(" in parser.scripts[0]:
+    raise SystemExit("Manual mode must not make provider API calls.")
+print("PASS: required interface elements exist; inline JavaScript syntax is valid; age-restricted Claude link and API calls are absent.")
