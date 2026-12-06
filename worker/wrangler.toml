@@ -1,0 +1,8 @@
+name = "ai-council-backend"
+main = "src/index.js"
+compatibility_date = "2026-12-06"
+
+[vars]
+# Replace this with the exact public GitHub Pages origin before deployment.
+# Example: https://OWNER.github.io
+ALLOWED_ORIGIN = "https://REPLACE-WITH-YOUR-PAGES-ORIGIN"
