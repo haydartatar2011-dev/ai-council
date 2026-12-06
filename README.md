@@ -2,24 +2,24 @@
 
 A separate, mobile-friendly AI collaboration workspace.
 
-## Working no-cost workflow
+## Current working scope
 
-1. Enter a question and prepare three independent prompts.
-2. Copy each prompt into the matching official ChatGPT, Gemini, or Claude chat website.
-3. Paste each answer into its matching box in the Council.
-4. Create a neutral review prompt and paste it into one assistant for a final comparison.
+- Prepare separate prompts for ChatGPT and Gemini.
+- Open their chat sites manually and paste answers back into the Council.
+- Prepare an additional critic prompt that reviews both answers; this is a second pass using ChatGPT or Gemini, not a third provider.
+- Create a neutral comparison prompt and store the final answer in the session.
+- Camera and screen previews require permission and stay local in the browser.
 
-The website does not make provider API calls in this mode. It does not collect API keys, use API credits, or claim that the assistants have communicated automatically. Consumer website access and free-plan availability are controlled by each provider.
+## Provider connection limits
 
-## Camera and screen
+This repository does not make provider API calls. It does not collect API keys or trigger usage charges.
 
-Camera and screen previews require browser permission and stay local in the browser. They are not uploaded or sent to an AI.
+A real three-provider API integration is not available in the current no-cost setup:
+- OpenAI's current API-credit benefit is limited to eligible paid Pro and Business subscriptions; a Free ChatGPT account is not eligible.
+- Anthropic's self-serve API has no free tier, and Claude's consumer service is 18+.
+- Google's Gemini API requires developers to be 18+, restricts API clients likely to be accessed by under-18s, and requires Paid Services for EEA users.
 
-## Cloudflare Worker
-
-A secure Worker foundation is in the worker directory. It validates requests and explicitly keeps automated provider API calls disabled. It does not make external AI requests and does not use provider secrets. The API endpoint returns 503 api_calls_disabled so the site cannot accidentally trigger paid API usage.
-
-A manual GitHub Actions deployment workflow is available under Actions → Deploy AI Council Worker. The repository owner must add Cloudflare deployment secrets only if they choose to deploy the Worker. Never commit or share deployment secrets.
+Do not bypass provider age, account, regional, or billing rules. No provider credentials are stored in this repository.
 
 ## Local development
 
