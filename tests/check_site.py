@@ -32,7 +32,7 @@ class Check(HTMLParser):
 
 parser = Check()
 parser.feed(html)
-required = {"question", "make", "copyPrompt", "chatgptPrompt", "geminiPrompt", "claudePrompt", "chatgpt", "gemini", "claude", "summary", "combine", "copySummary", "reset"}
+required = {"question", "make", "copyPrompt", "chatgptPrompt", "geminiPrompt", "claudePrompt", "chatgpt", "gemini", "claude", "summary", "combine", "copySummary", "reset", "finalAnswer"}
 missing = required - parser.ids
 if missing:
     raise SystemExit("Missing required UI elements: " + ", ".join(sorted(missing)))
