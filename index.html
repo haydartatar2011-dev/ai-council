@@ -2,33 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d1c"><title>AI Council — Think together</title>
+<meta name="theme-color" content="#090d1c">
+<title>AI Council — Think together</title>
 <style>
 :root{color-scheme:dark;--bg:#090d1c;--panel:#11182b;--line:#26314d;--muted:#9aa8c7;--cyan:#68e3ee;--violet:#a78bfa;--text:#edf3ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1e2850 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}
 header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#090d1ccc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
-.brand{display:flex;gap:12px;align-items:center;font-weight:750;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#08101d;font-weight:900;font-size:20px}.status{color:#b8c5df;font-size:12px;border:1px solid var(--line);padding:7px 10px;border-radius:20px}
-main{max-width:1100px;margin:42px auto;padding:0 22px}.eyebrow{color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700}h1{font-size:clamp(30px,5vw,48px);margin:10px 0}h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));color:transparent;background-clip:text}.sub{color:var(--muted);max-width:650px;line-height:1.6}
-.layout{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:30px}.panel{background:linear-gradient(180deg,#141d33,#101729);border:1px solid var(--line);border-radius:18px;padding:18px}.panel h2{font-size:14px;margin:0 0 14px}.model{display:flex;align-items:center;gap:10px;padding:12px 10px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#0d1425}.dot{width:9px;height:9px;border-radius:50%;background:#59647d}.model strong{display:block;font-size:13px}.model small{color:var(--muted);font-size:11px}.tag{margin-left:auto;font-size:10px;color:#f4cf85}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
-.chat{min-height:490px;display:flex;flex-direction:column}.chathead{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}.chathead strong{font-size:14px}.demo{font-size:10px;color:#f4cf85;border:1px solid #6c5832;border-radius:20px;padding:5px 8px}
-#messages{padding:18px 0;flex:1;display:flex;flex-direction:column;gap:12px}.empty{text-align:center;margin:auto;color:var(--muted);max-width:330px;line-height:1.6}.bubble{max-width:88%;padding:13px 15px;border-radius:14px;line-height:1.55;white-space:pre-wrap}.user{align-self:flex-end;background:#25385b}.assistant{align-self:flex-start;background:#18233a;border:1px solid var(--line)}.bubble small{display:block;color:var(--cyan);font-size:10px;margin-bottom:5px;text-transform:uppercase;letter-spacing:.1em}
-form{border-top:1px solid var(--line);padding-top:15px;display:flex;gap:9px}textarea{resize:vertical;min-height:48px;max-height:150px;flex:1;background:#0a1121;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;font:inherit;outline:none}textarea:focus{border-color:var(--cyan)}button{border:0;border-radius:12px;padding:0 20px;background:linear-gradient(135deg,var(--cyan),#8bb6ff);color:#08101b;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.foot{font-size:11px;color:var(--muted);margin-top:10px}
-@media(max-width:700px){header{padding:0 16px}main{margin:28px auto}.layout{grid-template-columns:1fr}.panel{order:2}.chat{min-height:420px}.status{font-size:10px}}
-</style></head>
+.brand{display:flex;gap:12px;align-items:center;font-weight:750;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#08101d;font-weight:900;font-size:20px}.status{color:#f4cf85;font-size:12px;border:1px solid #6c5832;padding:7px 10px;border-radius:20px}
+main{max-width:1050px;margin:38px auto;padding:0 20px}.eyebrow{color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700}h1{font-size:clamp(30px,5vw,46px);margin:10px 0}h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));color:transparent;background-clip:text}.sub{color:var(--muted);max-width:700px;line-height:1.6}
+.panel{background:linear-gradient(180deg,#141d33,#101729);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}.panel h2{font-size:15px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.step{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#233451;color:var(--cyan);font-weight:800;margin-right:8px}
+textarea{width:100%;resize:vertical;min-height:92px;background:#0a1121;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;font:inherit;outline:none;line-height:1.5}textarea:focus{border-color:var(--cyan)}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}button,.linkbtn{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(135deg,var(--cyan),#8bb6ff);color:#08101b;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800}button.secondary,.linkbtn.secondary{background:#202d49;color:var(--text);border:1px solid #354566}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.member{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0d1425}.member h3{margin:0 0 5px;font-size:14px}.member .muted{min-height:38px}.member textarea{min-height:135px;margin-top:10px;font-size:13px}.member .row{margin-top:8px}.member .linkbtn{width:100%;font-size:13px}.member button{width:100%;font-size:12px;padding:9px}
+#summary{min-height:130px}.notice{border-left:3px solid #d5a84d;padding:9px 12px;background:#211d18;color:#e8d5ac;border-radius:5px;font-size:12px;line-height:1.5;margin-top:14px}.foot{font-size:11px;color:var(--muted);margin:12px 0 35px}#toast{color:var(--cyan);font-size:12px;margin-left:5px}
+@media(max-width:760px){header{padding:0 14px}.status{font-size:10px}main{margin:26px auto}.grid{grid-template-columns:1fr}.member .muted{min-height:0}.member textarea{min-height:100px}}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">✦</div>AI Council</div><div class="status">● Local demo · APIs not connected</div></header>
-<main><div class="eyebrow">A clearer way to think</div><h1>One question. <span>Multiple minds.</span></h1><p class="sub">Bring different AI perspectives together, compare their reasoning, and shape a stronger final answer.</p>
-<div class="layout"><aside class="panel"><h2>Council members</h2>
-<div class="model"><i class="dot"></i><div><strong>ChatGPT</strong><small>Conversation lead</small></div><span class="tag">Demo</span></div>
-<div class="model"><i class="dot"></i><div><strong>Gemini</strong><small>Second perspective</small></div><span class="tag">Not connected</span></div>
-<div class="model"><i class="dot"></i><div><strong>Claude</strong><small>Critical reviewer</small></div><span class="tag">Not connected</span></div>
-<p class="note">This first version runs locally in your browser. The replies are clearly labelled as a demo; no external AI model is being contacted yet.</p></aside>
-<section class="panel chat"><div class="chathead"><strong>✦ Council conversation</strong><span class="demo">DEMO MODE</span></div><div id="messages"><div class="empty">Ask your first question to the council.<br>You'll be able to compare model perspectives here.</div></div>
-<form id="form"><textarea id="prompt" placeholder="Ask the council anything…" required></textarea><button id="send">Send ↗</button></form><div class="foot">Enter to send · Shift + Enter for a new line</div></section></div>
+<header><div class="brand"><div class="logo">✦</div>AI Council</div><div class="status">FREE WORKFLOW · NO API BILL</div></header>
+<main>
+<div class="eyebrow">Three perspectives · One clearer answer</div>
+<h1>Let the council <span>think together.</span></h1>
+<p class="sub">A free manual workflow: prepare one question, ask each AI using its free website, bring the replies back here, and create a combined review prompt. No API keys, subscriptions, or hidden charges are used by this page.</p>
+
+<section class="panel">
+<h2><span class="step">1</span>Your question</h2>
+<textarea id="question" placeholder="What would you like the AI Council to think about?"></textarea>
+<div class="row"><button id="make">Prepare council prompt</button><button class="secondary" id="copyPrompt">Copy prompt</button><span id="toast" aria-live="polite"></span></div>
+<p class="muted">Use the same prompt with all three assistants so their answers can be compared fairly.</p>
+</section>
+
+<section class="panel">
+<h2><span class="step">2</span>Ask the three assistants</h2>
+<p class="muted">Open each official chat website, paste the council prompt, then copy its answer into the matching box below. You may need to sign in. Free-plan limits are controlled by each provider.</p>
+<div class="grid">
+<article class="member"><h3>ChatGPT</h3><p class="muted">First perspective</p><a class="linkbtn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a><textarea id="chatgpt" placeholder="Paste ChatGPT's answer here"></textarea><button class="secondary" data-copy="chatgpt">Copy answer</button></article>
+<article class="member"><h3>Gemini</h3><p class="muted">Second perspective</p><a class="linkbtn" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a><textarea id="gemini" placeholder="Paste Gemini's answer here"></textarea><button class="secondary" data-copy="gemini">Copy answer</button></article>
+<article class="member"><h3>Claude</h3><p class="muted">Critical perspective</p><a class="linkbtn" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude ↗</a><textarea id="claude" placeholder="Paste Claude's answer here"></textarea><button class="secondary" data-copy="claude">Copy answer</button></article>
+</div>
+</section>
+
+<section class="panel">
+<h2><span class="step">3</span>Bring the council together</h2>
+<p class="muted">This creates a review prompt containing all answers. Copy it into the assistant you want to lead the final discussion (for example ChatGPT).</p>
+<textarea id="summary" placeholder="Your combined council review prompt will appear here." readonly></textarea>
+<div class="row"><button id="combine">Create combined review prompt</button><button class="secondary" id="copySummary">Copy review prompt</button><button class="secondary" id="reset">Clear all</button></div>
+</section>
+<div class="notice"><strong>Honest connection status:</strong> this version does not make the three providers talk to each other automatically. It uses their official free chat websites and lets you carry answers between them. Automatic API connections would require provider access and may not be free; this app will never claim those are connected when they are not.</div>
+<p class="foot">AI Council · Free manual prototype · No API keys are collected or stored.</p>
 </main>
 <script>
-const form=document.querySelector('#form'),input=document.querySelector('#prompt'),messages=document.querySelector('#messages'),send=document.querySelector('#send');
-function add(label,text,kind){const d=document.createElement('div');d.className='bubble '+kind;const s=document.createElement('small');s.textContent=label;d.append(s,document.createTextNode(text));messages.append(d);messages.scrollTop=messages.scrollHeight}
-form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;messages.querySelector('.empty')?.remove();add('You',q,'user');input.value='';send.disabled=true;setTimeout(()=>{add('AI Council · Demo','This is the prototype interface. The real ChatGPT, Gemini, and Claude responses are not connected yet, so I will not pretend this is a live AI answer. The next build step is a secure server connection for each provider, followed by a combined answer.','assistant');send.disabled=false;input.focus()},350)});
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
-</script></body></html>
+const $=id=>document.getElementById(id);
+function toast(message){$('toast').textContent=message;setTimeout(()=>$('toast').textContent='',2400)}
+function councilPrompt(){const q=$('question').value.trim();if(!q){toast('Add your question first.');return ''}return 'You are a member of an AI Council. Answer the user question independently. Be accurate, explain uncertainty, identify risks, and give practical suggestions. Do not claim to have consulted other AIs.\n\nUSER QUESTION:\n'+q+'\n\nPlease structure your answer as: (1) recommendation, (2) reasoning, (3) uncertainties or missing information, (4) practical next steps.'}
+async function copyText(value){if(!value){toast('Nothing to copy yet.');return}try{await navigator.clipboard.writeText(value);toast('Copied to clipboard.')}catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied.')} }
+$('make').addEventListener('click',()=>{const p=councilPrompt();if(p){$('summary').value=p;toast('Council prompt ready.')}});
+$('copyPrompt').addEventListener('click',()=>copyText(councilPrompt()));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($(b.dataset.copy).value.trim())));
+$('combine').addEventListener('click',()=>{const q=$('question').value.trim(),a=$('chatgpt').value.trim(),b=$('gemini').value.trim(),c=$('claude').value.trim();if(!q){toast('Add your original question first.');return}if(!a&&!b&&!c){toast('Paste at least one AI answer first.');return}$('summary').value='Act as the neutral chair of an AI Council. Compare the responses below to the original question. Identify agreements, disagreements, unsupported claims, and important omissions. Do not assume any answer is correct merely because an AI said it. Then provide one careful, useful final answer and clearly state any remaining uncertainty.\n\nORIGINAL QUESTION:\n'+q+'\n\nCHATGPT RESPONSE:\n'+(a||'[Not provided]')+'\n\nGEMINI RESPONSE:\n'+(b||'[Not provided]')+'\n\nCLAUDE RESPONSE:\n'+(c||'[Not provided]')+'\n\nNow produce the council's combined review.';toast('Combined review prompt ready.')});
+$('copySummary').addEventListener('click',()=>copyText($('summary').value.trim()));
+$('reset').addEventListener('click',()=>{['question','chatgpt','gemini','claude','summary'].forEach(id=>$(id).value='');toast('Cleared.')});
+</script>
+</body></html>
