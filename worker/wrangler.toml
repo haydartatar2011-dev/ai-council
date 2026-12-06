@@ -3,6 +3,5 @@ main = "src/index.js"
 compatibility_date = "2026-12-06"
 
 [vars]
-# Replace this with the exact public GitHub Pages origin before deployment.
-# Example: https://OWNER.github.io
-ALLOWED_ORIGIN = "https://REPLACE-WITH-YOUR-PAGES-ORIGIN"
+# Exact origin of the public GitHub Pages website (scheme + host, no path).
+ALLOWED_ORIGIN = "https://haydartatar2011-dev.github.io"
