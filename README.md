@@ -1,30 +1,37 @@
 # AI Council
 
-A zero-cost manual AI collaboration workspace.
+A separate, mobile-friendly AI collaboration workspace.
 
-## What works now
+## Website features
 
-- Enter one question and generate a consistent prompt.
-- Open the official ChatGPT, Gemini, and Claude websites.
-- Paste each assistant's response into its own field.
-- Generate a neutral comparison prompt containing the responses.
-- Copy prompts and answers to move between the browser tabs.
+- Prepare one consistent prompt for independent AI answers.
+- Open official ChatGPT, Gemini, and Claude chat websites.
+- Paste responses and create a neutral comparison prompt.
+- Start a camera preview only after granting browser permission.
+- Start screen sharing only after choosing what to share in the browser picker.
+- Install the website as an Android-friendly PWA where the browser supports installation.
+- Cache the app shell for faster repeat loading and basic offline access.
 
-## Important: honest connection status
+Camera and screen previews currently stay local in the browser. They are not uploaded or sent to an AI model.
 
-This first version does **not** call the providers' APIs and does **not** make the assistants communicate automatically. It uses their official chat websites manually. The app does not collect API keys, create subscriptions, or make paid requests.
+## AI provider status
 
-Free-plan availability and usage limits are controlled by each provider and can change. Official API access is not guaranteed to be free.
+The website currently uses the providers' official chat websites manually. It does not automatically call provider APIs or make the assistants communicate. Provider API access is separate from consumer chat access and may incur charges; free API access is not guaranteed. The app does not collect API keys or create subscriptions.
 
-## Run locally
+## Cloudflare Worker
 
-Open `index.html` in a modern browser. No build step or package installation is required.
+A secure Worker foundation is in `worker/`. It validates requests and currently returns `providers_not_configured`; it does not yet call AI providers.
 
-## Publish with GitHub Pages
+A manual GitHub Actions deployment workflow is available under **Actions → Deploy AI Council Worker**. The repository owner must first add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Never commit or share these secrets.
 
-1. In this repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. The included workflow publishes the static site from the repository root.
-4. When the workflow finishes, GitHub shows the public Pages URL in **Settings → Pages**.
+## Local development
 
-No API keys or secrets are required for this manual version.
+Open `index.html` in a modern browser for the basic workflow. Camera and screen capture require a secure HTTPS origin and browser support.
+
+Run backend tests:
+
+```sh
+npm run test:worker
+```
+
+GitHub Pages publishes the website through the workflow in `.github/workflows/pages.yml`.
