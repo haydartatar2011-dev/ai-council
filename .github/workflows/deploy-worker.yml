@@ -12,10 +12,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Verify Cloudflare token can access the configured account
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.171.0 whoami > "$RUNNER_TEMP/wrangler-whoami.txt" 2>&1 || {
+            echo "Cloudflare token authentication failed. Check the token and its Workers Scripts: Edit permission."
+            exit 1
+          }
+          if ! grep -Fq "$CLOUDFLARE_ACCOUNT_ID" "$RUNNER_TEMP/wrangler-whoami.txt"; then
+            echo "The token authenticated, but it cannot see the account configured in CLOUDFLARE_ACCOUNT_ID."
+            echo "Check that the GitHub account-ID secret belongs to the same Cloudflare account as this token."
+            exit 1
+          fi
+          echo "Cloudflare token is valid and can see the configured account."
+
       - name: Deploy Worker
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: worker
-          command: deploy
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.171.0 deploy
